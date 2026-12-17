@@ -1,0 +1,15 @@
+name: Tarx Badges
+description: Gera a vitrine de troféus 3D do perfil
+author: Tarciso Ferreira
+inputs:
+  user:
+    description: Usuário do GitHub
+    required: true
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 20
+    - shell: bash
+      run: node "${{ github.action_path }}/src/generate.mjs" "${{ inputs.user }}"

@@ -1,0 +1,58 @@
+[
+  {
+    "id": "001-coruja-react",
+    "name": "Coruja React",
+    "meaning": "Madrugada, foco e stack principal. React web e Native.",
+    "image": "exclusivos/001-coruja-react.webp",
+    "exclusive_owner": "tarcisoferreiradev",
+    "rarity": "exclusive"
+  },
+  {
+    "id": "002-tf",
+    "name": "TF",
+    "meaning": "Assinatura pessoal de Tarciso Ferreira.",
+    "image": "exclusivos/002-tf.webp",
+    "exclusive_owner": "tarcisoferreiradev",
+    "rarity": "exclusive"
+  },
+  {
+    "id": "003-campeao-cientifico",
+    "name": "Campeão Científico",
+    "meaning": "Vitória em competição de artigo científico.",
+    "image": "exclusivos/003-campeao-cientifico.webp",
+    "exclusive_owner": "tarcisoferreiradev",
+    "rarity": "exclusive"
+  },
+  {
+    "id": "004-typescript",
+    "name": "TypeScript",
+    "meaning": "Linguagem principal de trabalho.",
+    "image": "exclusivos/004-typescript.webp",
+    "exclusive_owner": "tarcisoferreiradev",
+    "rarity": "exclusive"
+  },
+  {
+    "id": "005-uiux-designer",
+    "name": "UI/UX Designer",
+    "meaning": "Design de interface e experiência.",
+    "image": "exclusivos/005-uiux-designer.webp",
+    "exclusive_owner": "tarcisoferreiradev",
+    "rarity": "exclusive"
+  },
+  {
+    "id": "006-gestor-projetos",
+    "name": "Gestor de Projetos",
+    "meaning": "Liderança e gestão na Horizon.",
+    "image": "exclusivos/006-gestor-projetos.webp",
+    "exclusive_owner": "tarcisoferreiradev",
+    "rarity": "exclusive"
+  },
+  {
+    "id": "007-backend",
+    "name": "Backend",
+    "meaning": "Backend sólido, mesmo fora da especialidade principal.",
+    "image": "exclusivos/007-backend.webp",
+    "exclusive_owner": "tarcisoferreiradev",
+    "rarity": "exclusive"
+  }
+]
