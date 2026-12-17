@@ -1,0 +1,18 @@
+name: Estatísticas
+on:
+  workflow_dispatch:
+jobs:
+  ler:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node src/stats.mjs tarcisoferreiradev | tee estatisticas.json
+        env:
+          TARX_TOKEN: ${{ secrets.TARX_TOKEN }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: estatisticas
+          path: estatisticas.json
