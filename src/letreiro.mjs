@@ -17,7 +17,7 @@ const tiers=[[5000,'midnight-purple','Midnight Purple'],[1500,'ouro','Ouro'],[50
 const found=tiers.find(t=>total>=t[0])||[0,'bronze','Bloqueada'];
 const next=tiers.slice().reverse().find(t=>total<t[0]);
 const label=next?`${total} / ${next[0]} commits`:`${total} commits`;
-const img=`https://raw.githubusercontent.com/tarcisoferreiradev/tarx-badges/main/medalhas/commits-${found[1]}.webp`;
+const img='data:image/webp;base64,'+fs.readFileSync(`medalhas/commits-${found[1]}.webp`).toString('base64');
 const item=`<g><image href="${img}" x="20" y="10" width="90" height="90"/><text x="130" y="48" font-size="24" fill="#fff" font-weight="800">Commits · ${found[2]}</text><text x="130" y="78" font-size="18" fill="#c4b5fd">${label} · conta pessoal, sem organizações</text></g>`;
-const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="900" height="110" viewBox="0 0 900 110"><defs><clipPath id="c"><rect width="900" height="110" rx="18"/></clipPath></defs><rect width="900" height="110" rx="18" fill="#0b0714"/><g clip-path="url(#c)" font-family="Segoe UI,Arial"><g><animateTransform attributeName="transform" type="translate" from="900 0" to="-650 0" dur="14s" repeatCount="indefinite"/>${item}</g></g></svg>`;
+const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="760" height="110" viewBox="0 0 760 110"><defs><clipPath id="c"><rect width="760" height="110" rx="18"/></clipPath></defs><rect width="760" height="110" rx="18" fill="#0b0714"/><g clip-path="url(#c)" font-family="Segoe UI,Arial"><g><animateTransform attributeName="transform" type="translate" from="760 0" to="-650 0" dur="14s" repeatCount="indefinite"/>${item}</g></g></svg>`;
 fs.writeFileSync('letreiro.svg',svg); console.log(total,found[2],label);
