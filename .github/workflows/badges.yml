@@ -28,3 +28,4 @@ jobs:
           git push origin "$branch"
           gh pr create --base main --head "$branch" --title "Atualizar vitrine Tarx Badges" --body "Atualização automática da vitrine."
           gh pr merge "$branch" --auto --squash --delete-branch || gh pr merge "$branch" --squash --delete-branch
+          if [ "$(gh pr view "$branch" --json state --jq .state)" = "MERGED" ]; then git push origin --delete "$branch" || true; fi
