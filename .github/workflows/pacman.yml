@@ -1,0 +1,35 @@
+name: Generate Pac-Man Contribution Graph
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Generate pacman-contribution-graph.svg
+        uses: abozanona/pacman-contribution-graph@main
+        with:
+          github_user_name: tarcisoferreiradev
+          games: pacman
+
+      - name: Apply Midnight Purple palette
+        run: |
+          for f in dist/*.svg; do
+            sed -i -E 's/#0e4429/#2a0a4a/Ig; s/#006d32/#4c1d95/Ig; s/#26a641/#7c3aed/Ig; s/#39d353/#c084fc/Ig; s/#9be9a8/#3b1470/Ig; s/#40c463/#6d28d9/Ig; s/#30a14e/#8b5cf6/Ig; s/#216e39/#a855f7/Ig; s/#161b22/#14082b/Ig; s/#ebedf0/#1e1033/Ig' "$f"
+          done
+          ls -la dist
+
+      - name: Push pacman-contribution-graph.svg to the output branch
+        uses: crazy-max/ghaction-github-pages@v5.0.0
+        with:
+          target_branch: output
+          build_dir: dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
