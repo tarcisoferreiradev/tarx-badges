@@ -1,16 +1,19 @@
-const token = process.env.TARX_TOKEN;
-const user = process.argv[2] || "tarcisoferreiradev";
-if (!token) throw new Error("Defina o segredo TARX_TOKEN com token fino somente leitura");
-async function gql(query, variables) {
-  const r = await fetch("https://api.github.com/graphql", {method:"POST",headers:{Authorization:`Bearer ${token}`,"Content-Type":"application/json"},body:JSON.stringify({query,variables})});
-  const d = await r.json(); if (d.errors) throw new Error(JSON.stringify(d.errors)); return d.data;
+const token=process.env.TARX_TOKEN, user=process.argv[2]||"tarcisoferreiradev";
+if(!token) throw new Error("TARX_TOKEN ausente");
+const H={Authorization:`Bearer ${token}`,Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"};
+async function get(url){const r=await fetch(url,{headers:H}); if(!r.ok) throw new Error(url+" "+r.status+" "+await r.text()); return {d:await r.json(),link:r.headers.get("link")||""}}
+async function all(url){let out=[]; while(url){const {d,link}=await get(url); out.push(...d); const m=link.match(/<([^>]+)>; rel="next"/); url=m?m[1]:null} return out}
+const repos=await all("https://api.github.com/user/repos?per_page=100&affiliation=owner,collaborator,organization_member");
+let commits=0; const seen=new Set();
+for(const repo of repos){
+ try{
+  const list=await all(`https://api.github.com/repos/${repo.full_name}/commits?author=${user}&per_page=100`);
+  for(const c of list) if(!seen.has(c.sha)){seen.add(c.sha);commits++}
+ }catch(e){ if(!String(e).includes(" 409 ")) console.error(repo.full_name,String(e).slice(0,120)) }
 }
-const years = [2025,2026,2027];
-let commits = 0, prs = 0;
-for (const y of years) {
-  const d = await gql(`query($login:String!,$from:DateTime!,$to:DateTime!){user(login:$login){contributionsCollection(from:$from,to:$to){totalCommitContributions restrictedContributionsCount totalPullRequestContributions}}}`, {login:user,from:`${y}-01-01T00:00:00Z`,to:`${y}-12-31T23:59:59Z`});
-  const c = d.user.contributionsCollection;
-  commits += c.totalCommitContributions + c.restrictedContributionsCount;
-  prs += c.totalPullRequestContributions;
+let prs=0,page=1;
+while(true){
+ const {d}=await get(`https://api.github.com/search/issues?q=${encodeURIComponent(`type:pr author:${user}`)}&per_page=100&page=${page}`);
+ prs=d.total_count; if(page*100>=d.total_count||d.items.length===0) break; page++;
 }
-console.log(JSON.stringify({user,commits,prs},null,2));
+console.log(JSON.stringify({user,commits,prs,repositorios:repos.length},null,2));
