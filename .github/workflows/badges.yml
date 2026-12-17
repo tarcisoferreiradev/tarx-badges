@@ -26,5 +26,5 @@ jobs:
           git checkout -b "$branch"
           git commit -m "Atualizar vitrine Tarx Badges"
           git push origin "$branch"
-          gh pr create --base main --head "$branch" --title "Atualizar vitrine Tarx Badges" --body "Atualização automática gerada pela Action."
-          gh pr merge "$branch" --auto --squash --delete-branch
+          gh pr create --base main --head "$branch" --title "Atualizar vitrine Tarx Badges" --body "Atualização automática da vitrine."
+          gh pr merge "$branch" --auto --squash --delete-branch || gh pr merge "$branch" --squash --delete-branch
